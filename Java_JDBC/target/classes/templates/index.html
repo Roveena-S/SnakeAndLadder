@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake & Ladder Game</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Snake & Ladder Game</h1>
+        
+        <div id="gameSetup" class="section">
+            <h2>Game Setup</h2>
+            <div class="form-group">
+                <label>Game Mode:</label>
+                <select id="gameMode">
+                    <option value="CLASSIC">Classic Mode</option>
+                    <option value="FAST">Fast Mode</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Number of Players:</label>
+                <select id="playerCount" onchange="generatePlayerInputs()">
+                    <option value="2">2 Players</option>
+                    <option value="3">3 Players</option>
+                    <option value="4">4 Players</option>
+                </select>
+            </div>
+            
+            <div id="playerInputs"></div>
+            
+            <button onclick="startGame()" class="btn-primary">Start Game</button>
+        </div>
+        
+        <div id="gameBoard" class="section" style="display: none;">
+            <div class="game-info">
+                <h2>Game Board</h2>
+                <div id="currentPlayer"></div>
+                <button onclick="rollDice()" id="rollButton" class="btn-primary">Roll Dice</button>
+                <div id="diceResult"></div>
+            </div>
+            
+            <div class="board-container">
+                <div id="board" class="board"></div>
+            </div>
+            
+            <div id="playerPositions" class="player-positions"></div>
+        </div>
+        
+        <div id="gameResult" class="section" style="display: none;">
+            <h2>Game Over!</h2>
+            <div id="winner"></div>
+            <button onclick="resetGame()" class="btn-primary">New Game</button>
+        </div>
+    </div>
+    
+    <script src="/script.js"></script>
+</body>
+</html>
